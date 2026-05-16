@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DobotAI Directory</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <h1>DobotAI Agent Directory</h1>
+      <div class="last-sync" id="last-sync">Loading...</div>
+    </div>
+    <div class="controls">
+      <div class="counts">
+        <span class="count-built"><strong id="count-built">0</strong> Built</span>
+        <span class="count-in-build"><strong id="count-in-build">0</strong> In Build</span>
+        <span class="count-roadmap"><strong id="count-roadmap">0</strong> Roadmap</span>
+      </div>
+      <select id="dept-filter" aria-label="Filter by department">
+        <option value="">All departments</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="column" data-status="Roadmap">
+      <header class="column-header">
+        <h2>Roadmap</h2>
+        <span class="column-count" id="col-roadmap">0</span>
+      </header>
+      <div class="cards" id="cards-roadmap"></div>
+    </section>
+    <section class="column" data-status="In Build">
+      <header class="column-header">
+        <h2>In Build</h2>
+        <span class="column-count" id="col-in-build">0</span>
+      </header>
+      <div class="cards" id="cards-in-build"></div>
+    </section>
+    <section class="column" data-status="Built">
+      <header class="column-header">
+        <h2>Built</h2>
+        <span class="column-count" id="col-built">0</span>
+      </header>
+      <div class="cards" id="cards-built"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <article class="modal-content" id="modal-content"></article>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

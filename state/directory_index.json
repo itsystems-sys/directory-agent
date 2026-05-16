@@ -1,0 +1,929 @@
+{
+  "generated_at": "2026-05-16T01:01:02.622169+00:00",
+  "agents": [
+    {
+      "slug": "content-repurpose-agent",
+      "name": "Content Repurpose Agent",
+      "department": "marketing",
+      "status": "In Build",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/marketing/content-repurpose-agent.md",
+      "featured_clients": [
+        "N",
+        "A"
+      ],
+      "what_it_does": "Takes a long-form video (uploaded MP4 or YouTube URL), transcribes it, asks Claude to identify the best short-form moments, lets the operator approve specific clips, then stream-copy trims each approved clip into a downloadable MP4. Replaces the manual scrub-and-find workflow that bottlenecks every repurposing pipeline.",
+      "when_needed": [
+        "Founders or creators shoot long-form video but rarely ship shorts",
+        "Editors spend hours scrubbing recordings to find clip-worthy moments",
+        "Long-form content lives on YouTube but doesn't reach Reels / TikTok / Shorts",
+        "Repurposing happens in waves (binge then silence) instead of weekly cadence",
+        "The \"find the moments\" step is the bottleneck, not the cutting"
+      ],
+      "inputs": [
+        "Local MP4 upload",
+        "YouTube URL (downloaded via yt-dlp)",
+        "Desired clip count (3, 5, 7, or 10)",
+        "Anthropic and Groq API keys (set once via Settings panel)"
+      ],
+      "outputs": [
+        "Suggested clips with title, timestamp range, rationale, and transcript excerpt",
+        "Approved clips trimmed as raw MP4 (original aspect ratio, no reframing or captions)",
+        "Downloadable individually from the results page"
+      ],
+      "integrations": [
+        "Anthropic Claude (clip suggestion)",
+        "Groq Whisper API (transcription)",
+        "yt-dlp (YouTube ingestion)",
+        "ffmpeg (normalization and cutting)",
+        "Next.js UI + FastAPI backend"
+      ],
+      "variations": [
+        "Reframing pass added (9:16 plus caption overlay) for ship-ready shorts (Tier 3 add-on)",
+        "Multi-platform output (TikTok-specific cuts vs YouTube Shorts vs Reels)",
+        "Brand-prompt tuning (clips must hit a specific hook or theme)",
+        "Auto-upload to social schedulers (Buffer, Hypefury, native APIs)"
+      ],
+      "monthly_savings_low": null,
+      "monthly_savings_high": null,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": "https://github.com/itsystems-sys/Content-Repurpose-Agent",
+        "repo_exists": true,
+        "private": true,
+        "default_branch": "main",
+        "pushed_at": "2026-05-15T18:46:27Z",
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "latest_release_url": null,
+        "github_status": "in_build"
+      }
+    },
+    {
+      "slug": "lead-capture-agent",
+      "name": "Lead Capture Agent",
+      "department": "marketing",
+      "status": "In Build",
+      "tier": 1,
+      "build_pack": "TBD",
+      "file": "directory/marketing/lead-capture-agent.md",
+      "featured_clients": [
+        "Social Scout",
+        "KS Media"
+      ],
+      "what_it_does": "Ingests leads from ad platforms, lead magnets, and booking links, then routes them into the CRM with the correct status, source tag, and owner. Triggers downstream notifications and sequences so sales reacts within seconds, not hours.",
+      "when_needed": [
+        "Lead opt-ins are being manually moved into the CRM",
+        "Leads sit in inboxes or sheets before reaching sales",
+        "Source attribution is messy or missing",
+        "New campaign launches break the intake flow",
+        "Reps complain they \"didn't see the lead\""
+      ],
+      "inputs": [
+        "Meta and Google ad form submissions",
+        "Lead magnet form fills (Typeform, Tally, native landing pages)",
+        "Calendly / Cal.com bookings",
+        "Webinar registrations"
+      ],
+      "outputs": [
+        "Lead created in CRM with proper status, source tag, owner",
+        "Instant Slack notification to sales team",
+        "Trigger fires for downstream nurture or qualification sequences",
+        "Optional enrichment payload attached to lead record"
+      ],
+      "integrations": [
+        "Meta Lead Ads",
+        "Google Ads",
+        "Typeform",
+        "Tally",
+        "Calendly",
+        "Cal.com",
+        "Close",
+        "HubSpot",
+        "Pipedrive",
+        "GHL",
+        "Slack",
+        "Airtable",
+        "Optional: Clearbit",
+        "Apollo for enrichment"
+      ],
+      "variations": [
+        "Multi-brand routing (different CRMs or pipelines per brand)",
+        "Lead score injected at creation time",
+        "Enrichment via Clearbit or Apollo before CRM creation",
+        "Hot-lead fast lane (sub-30-second response trigger for high-intent leads)"
+      ],
+      "monthly_savings_low": 800,
+      "monthly_savings_high": 1500,
+      "time_saved_hours_per_week": 5.0,
+      "github": {
+        "repo_url": "https://github.com/itsystems-sys/lead-capture-agent",
+        "repo_exists": true,
+        "private": true,
+        "default_branch": "main",
+        "pushed_at": "2026-05-14T19:26:47Z",
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "latest_release_url": null,
+        "github_status": "in_build"
+      }
+    },
+    {
+      "slug": "lead-nurture-agent",
+      "name": "Lead Nurture Agent",
+      "department": "marketing",
+      "status": "In Build",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/marketing/lead-nurture-agent.md",
+      "featured_clients": [
+        "N",
+        "A"
+      ],
+      "what_it_does": "Runs long-term follow-up sequences against leads that aren't yet sales-ready, adapting messaging based on the lead's behavior signals (opens, clicks, replies, page visits). Bridges the gap between [[lead-capture-agent]] and [[lead-qualification-agent]] so leads don't decay in the CRM while reps focus on hot pipeline.",
+      "when_needed": [
+        "Leads land in the CRM and go cold because no rep has bandwidth to nurture",
+        "Generic drip sequences ignore behavior and feel impersonal",
+        "Sales team only touches leads that are already hot",
+        "Long sales cycles need touchpoints over months, not days",
+        "Reactivation effort is reactive (dig through old leads) instead of continuous"
+      ],
+      "inputs": [
+        "Leads created in CRM (typically from [[lead-capture-agent]])",
+        "Behavior events: email opens, clicks, replies, page visits",
+        "Lead score or qualification signal (optional, from [[lead-qualification-agent]])"
+      ],
+      "outputs": [
+        "Adaptive email sequences sent on a behavior-driven cadence",
+        "Status update written back to CRM when a lead engages",
+        "Optional handoff signal to [[lead-qualification-agent]] when behavior indicates readiness"
+      ],
+      "integrations": [
+        "CRM (Close",
+        "HubSpot",
+        "GHL)",
+        "Email delivery (transactional or marketing platform)",
+        "Behavior tracking (email platform analytics",
+        "web pixel)"
+      ],
+      "variations": [
+        "Multi-segment sequences (vertical, ICP, or source-based branching)",
+        "Sales-rep ghost-write mode (sequences sent from a rep's identity)",
+        "Tight integration with [[sales-call-prep-agent]] so a sales call references the nurture history",
+        "Mid-sequence escalation when a hot signal fires"
+      ],
+      "monthly_savings_low": null,
+      "monthly_savings_high": null,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": "https://github.com/itsystems-sys/lead-nurture-agent",
+        "repo_exists": true,
+        "private": false,
+        "default_branch": "main",
+        "pushed_at": "2026-05-13T15:32:27Z",
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "latest_release_url": null,
+        "github_status": "in_build"
+      }
+    },
+    {
+      "slug": "lead-status-auto-update",
+      "name": "Lead Status Auto-Update Agent",
+      "department": "marketing",
+      "status": "Roadmap",
+      "tier": 1,
+      "build_pack": "TBD",
+      "file": "directory/marketing/lead-status-auto-update.md",
+      "featured_clients": [
+        "Social Scout",
+        "KS Media"
+      ],
+      "what_it_does": "Watches lead activity (email replies, calendar bookings, call outcomes, no-show signals) and updates CRM status automatically. The pipeline reflects reality without anyone clicking a status dropdown.",
+      "when_needed": [
+        "Pipeline statuses are stale and reps forget to update",
+        "Lost leads sit in Open status for weeks",
+        "Managers can't trust dashboards because data is dirty",
+        "Reps spend 20+ minutes/day moving cards manually",
+        "Forecasting is unreliable"
+      ],
+      "inputs": [
+        "Email reply detection (Gmail, Outlook)",
+        "Calendar bookings, reschedules, cancellations",
+        "Call outcome logs (manual or auto from summarizer)",
+        "No-show and ghost signals",
+        "Form re-submissions or re-engagement events"
+      ],
+      "outputs": [
+        "CRM status field updated in real time",
+        "Activity timeline entry logged with reason",
+        "Optional: Slack alert when lead enters high-priority state (e.g., booked demo, became unresponsive)"
+      ],
+      "integrations": [
+        "Close",
+        "HubSpot",
+        "Pipedrive",
+        "GHL",
+        "Gmail / Google Workspace",
+        "Outlook",
+        "Calendly",
+        "Cal.com",
+        "native CRM calendars",
+        "Slack"
+      ],
+      "variations": [
+        "Multi-stage pipeline (status changes across qualification \u2192 proposal \u2192 close)",
+        "Reactivation triggers (cold leads moved when they re-engage)",
+        "Velocity flags (leads stuck in a stage too long get auto-flagged)"
+      ],
+      "monthly_savings_low": 1200,
+      "monthly_savings_high": 2000,
+      "time_saved_hours_per_week": 10.0,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "capacity-based-lead-router",
+      "name": "Capacity-Based Lead Router Agent",
+      "department": "sales",
+      "status": "Roadmap",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/sales/capacity-based-lead-router.md",
+      "featured_clients": [
+        "Social Scout"
+      ],
+      "what_it_does": "Tracks current load per account manager or rep in Airtable, then assigns each new lead or client to the team member with available capacity. Honors skill match, territory rules, and priority tiers so the right person gets the right opportunity.",
+      "when_needed": [
+        "Lead distribution is \"whoever Slacks first\"",
+        "Some reps drown while others sit empty",
+        "Managers manually re-balance assignments every Monday",
+        "Skill mismatches happen because rules aren't enforced",
+        "VIP leads sometimes land on junior reps"
+      ],
+      "inputs": [
+        "New lead created in CRM (or new client closed-won)",
+        "Current capacity per AM/rep from Airtable workload table",
+        "Skill, territory, and priority metadata per team member",
+        "Manual override hooks for special cases"
+      ],
+      "outputs": [
+        "Assigned owner set in CRM",
+        "Slack DM to assigned rep with full lead context",
+        "Airtable workload count incremented",
+        "Audit log entry of the routing decision and why"
+      ],
+      "integrations": [
+        "CRM (Close",
+        "HubSpot",
+        "GHL",
+        "Pipedrive)",
+        "Airtable (or alternative workload tracker)",
+        "Slack",
+        "Optional: Notion or Coda for handoff briefs"
+      ],
+      "variations": [
+        "Round-robin within skill match (fairer rotation among qualified reps)",
+        "VIP priority tier (high-value leads route to senior reps regardless of capacity)",
+        "Auto-escalation (lead bounces back to pool if rep idle 24+ hours)",
+        "Multi-product routing (leads route to reps based on product line interest)"
+      ],
+      "monthly_savings_low": 800,
+      "monthly_savings_high": 1500,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "lead-qualification-agent",
+      "name": "Lead Qualification Agent",
+      "department": "sales",
+      "status": "In Build",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/sales/lead-qualification-agent.md",
+      "featured_clients": [
+        "N",
+        "A"
+      ],
+      "what_it_does": "Scores incoming leads against deterministic rules (ICP fit, validation checks, spam filters), classifies them as qualified, needs-review, or spam, updates the CRM, and notifies sales. No AI inference for scoring, so the same input always produces the same output. Runs after [[lead-capture-agent]] in the pipeline and feeds [[capacity-based-lead-router]] for routing.",
+      "when_needed": [
+        "Sales reps waste time on spam or unfit leads",
+        "\"Qualified\" is an opinion, not a definition (every rep scores differently)",
+        "Lead routing happens before scoring, so unfit leads still get assigned",
+        "Founder is asked weekly \"why are we getting these leads?\" with no audit trail",
+        "Compliance and audit require explainable scoring (deterministic beats LLM)"
+      ],
+      "inputs": [
+        "Lead record from [[lead-capture-agent]] or direct CRM webhook",
+        "Scoring rules and ICP definition (config files: scoring_rules.json, icp.json)",
+        "Webhook signature secret (HMAC-SHA256)"
+      ],
+      "outputs": [
+        "Qualification status (qualified / needs_review / spam) with score and reasons",
+        "Risk flags and recommended action",
+        "CRM record updated with status and score",
+        "Slack or email notification to the routing layer",
+        "Execution log entry (auditable, in-memory rolling)",
+        "Operations dashboard view of recent qualifications"
+      ],
+      "integrations": [
+        "Close",
+        "HubSpot (pluggable CRM adapter",
+        "register more via API)",
+        "Slack",
+        "Email (pluggable notification providers)",
+        "FastAPI backend + static HTML/CSS/ES module frontend"
+      ],
+      "variations": [
+        "Multi-product ICP (different scoring per product line)",
+        "Vertical-specific rule packs (agency vs SaaS vs ecom)",
+        "Manual override layer (sales manager can re-score)",
+        "Add an AI-enrichment pre-pass before deterministic scoring (Tier 3 add-on)"
+      ],
+      "monthly_savings_low": null,
+      "monthly_savings_high": null,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": "https://github.com/itsystems-sys/lead-qualification-agent",
+        "repo_exists": true,
+        "private": true,
+        "default_branch": "master",
+        "pushed_at": "2026-05-15T17:33:00Z",
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "latest_release_url": null,
+        "github_status": "in_build"
+      }
+    },
+    {
+      "slug": "sales-call-prep-agent",
+      "name": "Sales Call Prep Agent",
+      "department": "sales",
+      "status": "In Build",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/sales/sales-call-prep-agent.md",
+      "featured_clients": [
+        "N",
+        "A"
+      ],
+      "what_it_does": "Researches a sales prospect before a scheduled call and produces a focused, sourced briefing the rep can read in under 3 minutes. Pulls the lead from HubSpot or Close, runs web research via Tavily, and uses an LLM to compile a structured briefing with citations the rep can defend on the call.",
+      "when_needed": [
+        "Reps walk into discovery calls cold (no research, no context)",
+        "Prep time gets cut because pipeline volume outpaces capacity",
+        "Briefing quality is inconsistent (some reps research, some don't)",
+        "Calls open weak because the rep doesn't know the prospect's business",
+        "Manager review of call prep is non-existent"
+      ],
+      "inputs": [
+        "Prospect record from HubSpot or Close (auto-fetch by recent contact)",
+        "Manual entry fallback (name + company + title)",
+        "Pre-call window (briefing requested N minutes before scheduled call)"
+      ],
+      "outputs": [
+        "Markdown briefing: prospect profile, company snapshot, recent signals, talking points, sourced citations",
+        "Download as .md from the same view",
+        "Optional: pinned to CRM contact record"
+      ],
+      "integrations": [
+        "HubSpot",
+        "Close CRM",
+        "OpenRouter (LLM access",
+        "default `anthropic/claude-sonnet-4.5`)",
+        "Tavily (web search and fetch)",
+        "Streamlit web UI"
+      ],
+      "variations": [
+        "Pre-call email-prep variant (briefing pasted into rep's calendar invite)",
+        "Industry-tuned briefings (SaaS prospect vs agency prospect formats differ)",
+        "Multi-rep mode (briefing tailored per assigned rep's strengths)",
+        "Direct CRM pinning via private notes"
+      ],
+      "monthly_savings_low": null,
+      "monthly_savings_high": null,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": "https://github.com/itsystems-sys/sales-call-prep-agent",
+        "repo_exists": true,
+        "private": true,
+        "default_branch": "main",
+        "pushed_at": "2026-05-14T20:28:58Z",
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "latest_release_url": null,
+        "github_status": "in_build"
+      }
+    },
+    {
+      "slug": "sales-call-summarizer",
+      "name": "Sales Call Summarizer Agent",
+      "department": "sales",
+      "status": "Roadmap",
+      "tier": 1,
+      "build_pack": "TBD",
+      "file": "directory/sales/sales-call-summarizer.md",
+      "featured_clients": [
+        "Social Scout"
+      ],
+      "what_it_does": "Pulls sales call transcripts, generates structured summaries (prospect profile, pain points, objections, next steps, deal signals), and routes them to the assigned account manager, closer, or sales engineer within minutes of the call ending.",
+      "when_needed": [
+        "Reps re-watch full call recordings to brief teammates",
+        "Account managers receive zero context before a client kickoff",
+        "Manager call reviews take hours per rep per week",
+        "Handoffs between setter, closer, and AM lose information"
+      ],
+      "inputs": [
+        "Transcripts from Fathom, Fireflies, Otter, Read.ai",
+        "Native Zoom / Google Meet recordings (with transcription layer)",
+        "Manual upload fallback for in-person or off-platform calls"
+      ],
+      "outputs": [
+        "Structured summary delivered to Slack and pinned to CRM contact",
+        "Action items extracted and assigned to owners",
+        "Optional: deal-stage transition suggested for [[lead-status-auto-update]]",
+        "Optional: auto-drafted follow-up email in rep's voice"
+      ],
+      "integrations": [
+        "Fathom",
+        "Fireflies",
+        "Otter",
+        "Read.ai",
+        "Zoom",
+        "Google Meet",
+        "Slack",
+        "CRM (Close",
+        "HubSpot",
+        "GHL)",
+        "LLM provider (OpenRouter / Anthropic)"
+      ],
+      "variations": [
+        "Multi-stage templates (qualification vs demo vs close call use different summary structures)",
+        "Coaching mode (flags objections handled poorly for manager review)",
+        "Auto-draft follow-up email based on call content and rep's writing samples",
+        "Multi-language transcript support"
+      ],
+      "monthly_savings_low": 1800,
+      "monthly_savings_high": 3000,
+      "time_saved_hours_per_week": 12.0,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "sales-performance-dashboard",
+      "name": "Sales Performance Dashboard Agent",
+      "department": "sales",
+      "status": "Roadmap",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/sales/sales-performance-dashboard.md",
+      "featured_clients": [
+        "STAXX (Fractional CFO firm)"
+      ],
+      "what_it_does": "Auto-aggregates sales activity into a live dashboard: discovery calls booked, qualified rate, offer rate, second-call show rate, deals closed, average sales cycle, deal size distribution, setup fees vs retainer split. Replaces gut-feeling decisions with real-time data.",
+      "when_needed": [
+        "Sales decisions run on gut feeling",
+        "Founder has no idea what the real qualified or close rate is",
+        "Pipeline reviews take half a day to prep",
+        "Forecasting is guesswork",
+        "The CFO or founder has tried to build this for months without success"
+      ],
+      "inputs": [
+        "CRM activity log (deals, stages, transitions)",
+        "Calendar bookings (shows, no-shows, reschedules)",
+        "Call outcomes (from [[sales-call-summarizer]] or manual)",
+        "Deal values and product mix"
+      ],
+      "outputs": [
+        "Live dashboard (Notion, Retool, or custom web app)",
+        "Weekly summary digest to founder Slack",
+        "Anomaly alerts when qualified rate drops or cycle elongates",
+        "Optional: rep leaderboards and coaching flags"
+      ],
+      "integrations": [
+        "CRM (Close",
+        "HubSpot",
+        "Pipedrive)",
+        "Calendar",
+        "transcription tools",
+        "Notion",
+        "Retool",
+        "or custom Next.js frontend",
+        "Slack"
+      ],
+      "variations": [
+        "SaaS metrics version (MRR, ARR, churn cohorts, expansion)",
+        "Agency version (the original STAXX build)",
+        "Outbound-focused (meetings booked, response rates, cadence performance)",
+        "Multi-product (separate funnel views per product line)"
+      ],
+      "monthly_savings_low": 1500,
+      "monthly_savings_high": 2500,
+      "time_saved_hours_per_week": 6.0,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "client-fulfillment-integration",
+      "name": "Client Fulfillment Integration Agent",
+      "department": "onboarding",
+      "status": "Roadmap",
+      "tier": 3,
+      "build_pack": "TBD",
+      "file": "directory/onboarding/client-fulfillment-integration.md",
+      "featured_clients": [
+        "Sell More Online (Evan)"
+      ],
+      "what_it_does": "When the agency closes a new client, this agent handles the technical buildout: CRM setup, automation deployment, tool connections, tracking pixels, webhook wiring. The fulfillment team starts delivery with every system already live.",
+      "when_needed": [
+        "Agency is bottlenecked by integration setup at every onboarding",
+        "Fulfillment team waits days for \"tech setup\" before they can begin",
+        "Integrations break post-handoff and clients lose trust",
+        "Founder or senior engineer is the only person who can do tech setup",
+        "Broken integrations make great sales calls feel like bait-and-switch"
+      ],
+      "inputs": [
+        "New client signed and closed in CRM",
+        "Client tool stack inventory (from [[client-onboarding-sequence]] intake form)",
+        "Agency's standard automation library and templates",
+        "Client API credentials and access tokens"
+      ],
+      "outputs": [
+        "CRM provisioned and configured to agency standard",
+        "Standard automations deployed and tested end-to-end",
+        "Webhooks and integrations live with validation",
+        "Handoff doc generated for fulfillment team",
+        "Slack thread documenting what was built and any flags"
+      ],
+      "integrations": [
+        "Varies heavily by client stack: Close",
+        "HubSpot",
+        "Klaviyo",
+        "GHL",
+        "Zapier",
+        "Make",
+        "custom APIs",
+        "Internal: agency's automation library",
+        "template repository",
+        "deployment scripts"
+      ],
+      "variations": [
+        "White-label deployment (the agency's clients never see DobotAI's hand)",
+        "Multi-stack support (different config per client vertical or platform)",
+        "Audit pass (existing client systems checked and patched, not net-new)",
+        "Phased rollout (critical integrations Day 1, secondary integrations Week 2)"
+      ],
+      "monthly_savings_low": 3000,
+      "monthly_savings_high": 6000,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "client-onboarding-sequence",
+      "name": "Client Onboarding Sequence Agent",
+      "department": "onboarding",
+      "status": "Roadmap",
+      "tier": 1,
+      "build_pack": "TBD",
+      "file": "directory/onboarding/client-onboarding-sequence.md",
+      "featured_clients": [
+        "Social Scout"
+      ],
+      "what_it_does": "Fires a multi-step onboarding sequence the moment a deal closes: welcome email, intake form, access requests, kickoff scheduling, document collection, and Day 1 / 3 / 7 check-ins. Replaces the manual onboarding email template marathon.",
+      "when_needed": [
+        "Account managers manually write welcome emails per client",
+        "Intake forms get sent late or not at all",
+        "Clients sit in limbo between contract signed and kickoff",
+        "Onboarding quality depends on which AM caught it",
+        "Founder is asked \"did the new client get onboarded?\" weekly"
+      ],
+      "inputs": [
+        "Deal closed-won trigger in CRM",
+        "Client contact info, plan tier, AM assignment from CRM",
+        "Plan-specific onboarding templates"
+      ],
+      "outputs": [
+        "Welcome email sent within minutes of close",
+        "Intake form delivered with personalized fields",
+        "Calendly link for kickoff scheduling",
+        "Slack channel created and pre-loaded with client brief",
+        "Day 1, 3, 7 nudge sequences scheduled",
+        "Onboarding completion checklist tracked in CRM"
+      ],
+      "integrations": [
+        "CRM (Close",
+        "HubSpot",
+        "GHL)",
+        "Email (Gmail",
+        "Outlook",
+        "Postmark for transactional)",
+        "Calendly",
+        "Cal.com",
+        "Slack",
+        "Notion or Google Docs for client briefs"
+      ],
+      "variations": [
+        "Plan-tier branching (Starter onboarding vs VIP onboarding)",
+        "Vertical-specific intake forms (ecom client vs SaaS client)",
+        "Multi-stakeholder onboarding (CMO + ops lead get parallel sequences)",
+        "Hand-off to [[client-fulfillment-integration]] for tech buildout"
+      ],
+      "monthly_savings_low": 1500,
+      "monthly_savings_high": 2500,
+      "time_saved_hours_per_week": 10.0,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "email-flow-strategy-generator",
+      "name": "Email Flow Strategy Generator Agent",
+      "department": "fulfillment",
+      "status": "Roadmap",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/fulfillment/email-flow-strategy-generator.md",
+      "featured_clients": [
+        "Fluid Creatives"
+      ],
+      "what_it_does": "Takes client data, brand voice samples, and product info, then generates complete email flow strategies (welcome, abandoned cart, post-purchase, win-back) in client-ready format with copywriting that matches tone of voice.",
+      "when_needed": [
+        "Agency pays specialists $100-150 per flow setup",
+        "Flow strategy turnaround is 3+ days due to specialist backlog",
+        "Brand voice consistency depends on which contractor wrote it",
+        "Founder QC is the only quality gate",
+        "Tried building own AI version and couldn't get formatting right"
+      ],
+      "inputs": [
+        "Client brand voice samples and existing email archive",
+        "Product catalog and category info",
+        "Existing flow audit (for migration scenarios)",
+        "Vertical category and customer journey notes"
+      ],
+      "outputs": [
+        "Full flow strategy doc per flow type",
+        "Email-by-email copy in client tone",
+        "Triggers, delays, and branching logic specified",
+        "Ready for QC review and deployment to email platform"
+      ],
+      "integrations": [
+        "LLM provider (OpenRouter / Anthropic)",
+        "Klaviyo",
+        "Mailchimp",
+        "ActiveCampaign (for direct deployment if added)",
+        "Google Docs or Notion for output delivery"
+      ],
+      "variations": [
+        "Vertical-specific output (ecom vs SaaS vs B2B service)",
+        "Multi-language output for global brands",
+        "Direct-to-Klaviyo deployment with flow logic auto-built (Tier 3 add-on)",
+        "Subject line and preview text variants for A/B"
+      ],
+      "monthly_savings_low": 1800,
+      "monthly_savings_high": 4200,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "weekly-client-report-generator",
+      "name": "Weekly Client Report Generator Agent",
+      "department": "fulfillment",
+      "status": "Roadmap",
+      "tier": 1,
+      "build_pack": "TBD",
+      "file": "directory/fulfillment/weekly-client-report-generator.md",
+      "featured_clients": [
+        "Roadmapped (extends STAXX dashboard pattern)"
+      ],
+      "what_it_does": "Pulls performance data from client-facing systems (ad accounts, email platforms, CRM, analytics) and generates a branded weekly report with metrics, key insights, and recommended next steps. Lands in the client's inbox Monday morning.",
+      "when_needed": [
+        "Account managers spend 1-3 hours per client compiling reports",
+        "Reports are inconsistent in format and depth across clients",
+        "Insights get watered down because AMs are rushing",
+        "Client retention dips because they don't see weekly value",
+        "Junior AMs miss the \"so what\" in the data"
+      ],
+      "inputs": [
+        "Connected client tool accounts (Meta Ads, Google Ads, Klaviyo, GA4, CRM)",
+        "Agency reporting template and brand assets",
+        "Prior weeks' baselines for comparison",
+        "Optional: AM commentary or notes to merge in"
+      ],
+      "outputs": [
+        "Branded PDF or web report delivered Monday morning",
+        "Slack summary to account manager with key callouts before client sees it",
+        "Recommended next actions surfaced for AM review",
+        "Historical archive stored for QBR prep"
+      ],
+      "integrations": [
+        "Meta Ads",
+        "Google Ads",
+        "Klaviyo",
+        "GA4",
+        "CRM",
+        "Notion",
+        "Retool",
+        "or PDF generation library",
+        "Slack",
+        "email delivery",
+        "Drive or cloud storage for archive"
+      ],
+      "variations": [
+        "White-label per agency brand",
+        "Vertical-specific KPI sets (ecom vs lead gen vs SaaS)",
+        "Auto-recommendation engine that flags what AM should act on",
+        "Quarterly Business Review prep mode (compiles 13 weeks into one doc)"
+      ],
+      "monthly_savings_low": 2000,
+      "monthly_savings_high": 4800,
+      "time_saved_hours_per_week": 20.0,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "database-reactivation-agent",
+      "name": "Database Reactivation Agent",
+      "department": "retention",
+      "status": "In Build",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/retention/database-reactivation-agent.md",
+      "featured_clients": [
+        "N",
+        "A"
+      ],
+      "what_it_does": "Mines the CRM for cold leads (no contact in 60+ days) and runs a personalized 3-email reactivation sequence drafted by Claude. Each email is written back to the contact's CRM timeline as an activity. Honors exclusion rules (Do Not Contact, prior replies, appointment set, recently contacted) so nothing inappropriate goes out.",
+      "when_needed": [
+        "A book of dead leads is wasting in the CRM",
+        "Outbound team focuses on net-new and has no time for reactivation",
+        "Manual reactivation campaigns are one-and-done, never sustained",
+        "Past reactivation attempts emailed unsubscribed contacts (compliance risk)",
+        "The CRM has hundreds of leads who said \"not now\" and were never followed up"
+      ],
+      "inputs": [
+        "CRM contacts (pulled via Close, HubSpot, or JSON mock for demos)",
+        "Cold-lead filter rules (config/filter.yaml: 60+ day stale plus cold status)",
+        "Anthropic API key for email drafting",
+        "Local SQLite state DB (sequence step / status / history)"
+      ],
+      "outputs": [
+        "Drafted 3-step email sequence per cold lead, personalized to history",
+        "Emails written back to CRM contact timeline as activities",
+        "Step-by-step state tracking in SQLite (qualified, step 1, step 2, step 3, reactivated, or breakup)",
+        "Outbox folder of all sent emails for inspection and QC",
+        "Status dashboard via CLI (cold count, in-sequence count, reactivated count)"
+      ],
+      "integrations": [
+        "Close CRM (live-verified)",
+        "HubSpot CRM (spec-driven",
+        "fixture-tested)",
+        "Anthropic Claude (email drafting)",
+        "Local SQLite"
+      ],
+      "variations": [
+        "Different sequence length (5-step instead of 3-step)",
+        "Industry-specific copy templates (ecom vs B2B vs services)",
+        "Reply-handler agent that takes over when a lead engages",
+        "Multi-CRM consolidation (merge cold leads across 2+ CRMs)"
+      ],
+      "monthly_savings_low": null,
+      "monthly_savings_high": null,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": "https://github.com/itsystems-sys/database-reactivation-agent",
+        "repo_exists": true,
+        "private": true,
+        "default_branch": "main",
+        "pushed_at": "2026-05-15T19:22:56Z",
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "latest_release_url": null,
+        "github_status": "in_build"
+      }
+    },
+    {
+      "slug": "crm-migration-cleanup",
+      "name": "CRM Migration & Cleanup Agent",
+      "department": "internal-ops",
+      "status": "Roadmap",
+      "tier": 3,
+      "build_pack": "TBD",
+      "file": "directory/internal-ops/crm-migration-cleanup.md",
+      "featured_clients": [
+        "Sell More Online (Evan)",
+        "Social Scout"
+      ],
+      "what_it_does": "Migrates lead and deal data between CRM platforms, cleans existing data (deduplication, normalization, tag remapping), and rebuilds the pipeline structure (columns, statuses, automations) so the team can actually use the CRM post-migration.",
+      "when_needed": [
+        "A CRM migration attempt failed and data is corrupted",
+        "Leads import as strings of numbers, tags missing, pipelines unusable",
+        "Existing CRM is messy and managers can't trust it",
+        "Multiple hires tried to fix it and couldn't",
+        "Sales team has stopped using the CRM because it's unreliable"
+      ],
+      "inputs": [
+        "Source CRM export or live API access",
+        "Target CRM credentials and admin access",
+        "Pipeline structure spec (columns, statuses, custom fields)",
+        "Tag mapping and cleanup rules",
+        "Sample of \"good\" records to use as a target template"
+      ],
+      "outputs": [
+        "Clean data imported into target CRM",
+        "Pipeline structure rebuilt and tested",
+        "Standard automations deployed (lead capture, status changes, routing)",
+        "Validation report showing migration accuracy and what was dropped or merged",
+        "Rollback plan documented"
+      ],
+      "integrations": [
+        "Source and target CRMs (Close",
+        "HubSpot",
+        "Pipedrive",
+        "GHL",
+        "Salesforce)",
+        "LLM (for data cleanup",
+        "deduplication",
+        "normalization)",
+        "Standard automation library"
+      ],
+      "variations": [
+        "Multi-source consolidation (merging 2+ CRMs into one)",
+        "Vertical-specific structure (agency, SaaS, ecom)",
+        "Phased migration with parallel running for risk reduction",
+        "Audit-only mode (no migration, just cleanup of existing CRM)"
+      ],
+      "monthly_savings_low": 4000,
+      "monthly_savings_high": 8000,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    }
+  ],
+  "by_department": {
+    "marketing": 4,
+    "sales": 5,
+    "onboarding": 2,
+    "fulfillment": 2,
+    "retention": 1,
+    "internal-ops": 1
+  },
+  "by_status": {
+    "Built": 0,
+    "In Build": 6,
+    "Roadmap": 9
+  },
+  "github_owner": "itsystems-sys",
+  "by_github_status": {
+    "in_build": 6,
+    "not_started": 9
+  },
+  "orphan_repos": [],
+  "refreshed_at": "2026-05-16T01:01:04.885464+00:00"
+}
