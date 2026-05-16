@@ -26,6 +26,15 @@ env/
 # Audit history holds prospect data — never commit
 state/audit_history.json
 
+# Node / frontend (only ignore deps and caches — static/ stays tracked so
+# Railway deploys without needing a Node build step on the server)
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+
+# Vite / build caches
+*.tsbuildinfo
+.vite/
+
 # IDE / OS
 .vscode/
 .idea/

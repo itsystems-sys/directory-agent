@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-16T01:01:02.622169+00:00",
+  "generated_at": "2026-05-16T15:11:14.598184+00:00",
   "agents": [
     {
       "slug": "content-repurpose-agent",
@@ -667,6 +667,125 @@
       }
     },
     {
+      "slug": "ad-script-copywriter",
+      "name": "Ad Script Copywriter Agent",
+      "department": "fulfillment",
+      "status": "Roadmap",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/fulfillment/ad-script-copywriter.md",
+      "featured_clients": [
+        "TBD"
+      ],
+      "what_it_does": "Generates short-form paid ad scripts (Meta, TikTok, YouTube Shorts, UGC briefs) in the client's brand voice. Takes product, offer, and angle inputs and returns hook/body/CTA-structured scripts ready for editor or creator handoff.",
+      "when_needed": [
+        "Agency pays freelance script writers $75-200 per script",
+        "Creative team can't keep up with weekly testing volume (10+ new scripts/week)",
+        "Hook quality is inconsistent across writers",
+        "Founder is the bottleneck for \"voice approval\" on every batch",
+        "Scripts that worked before get lost \u2014 no system for reusing winning patterns"
+      ],
+      "inputs": [
+        "Client brand voice samples and approved past scripts",
+        "Product / offer details and current promo",
+        "Target audience and core pain points",
+        "Angle brief (problem-aware, solution-aware, comparison, etc.)",
+        "Optional: winning hook library"
+      ],
+      "outputs": [
+        "Hook variants (3-5 per script)",
+        "Full script with body + CTA matching ad platform format",
+        "UGC creator brief (if format requires it)",
+        "Delivery to Google Docs, Notion, or Frame.io"
+      ],
+      "integrations": [
+        "LLM provider (OpenRouter / Anthropic)",
+        "Google Docs or Notion for output delivery",
+        "Optional: Frame.io",
+        "Asana",
+        "ClickUp for creative team handoff"
+      ],
+      "variations": [
+        "Platform-specific output (Meta vs TikTok vs YouTube \u2014 different pacing rules)",
+        "Vertical-tuned (DTC ecom, info products, B2B SaaS, local service)",
+        "UGC-only mode (creator-friendly script format with action notes)",
+        "Iteration mode (generates variants on a winning script, not net-new)"
+      ],
+      "monthly_savings_low": null,
+      "monthly_savings_high": null,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "cold-email-copywriter",
+      "name": "Cold Email Copywriter Agent",
+      "department": "fulfillment",
+      "status": "Roadmap",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/fulfillment/cold-email-copywriter.md",
+      "featured_clients": [
+        "TBD"
+      ],
+      "what_it_does": "Generates cold outbound email sequences for B2B prospecting and agency outreach. Personalizes per-prospect using enrichment data, structures multi-step sequences (initial + follow-ups + breakup), and outputs ready for direct send via the client's sending platform.",
+      "when_needed": [
+        "Agency or sales team pays $50-150 per sequence to freelance copywriters",
+        "Reply rates are inconsistent \u2014 quality depends on which writer was on it",
+        "Personalization at scale is manual and slow (one-by-one mail merge field edits)",
+        "Sequences feel templated and burn the domain reputation",
+        "Sales team rewrites sequences themselves and burns selling time"
+      ],
+      "inputs": [
+        "ICP definition and offer / value prop",
+        "Prospect list with enrichment fields (role, company, recent activity)",
+        "Voice samples from sender (founder, BDR, account exec)",
+        "Sending platform constraints (length caps, link/attachment rules)",
+        "Optional: existing winning sequences for reference"
+      ],
+      "outputs": [
+        "Full multi-step sequence (typically 3-5 emails) with subject + body",
+        "Per-prospect personalization tokens filled in",
+        "Spintax or variant lines for deliverability",
+        "CSV or direct push to sending platform"
+      ],
+      "integrations": [
+        "LLM provider (OpenRouter / Anthropic)",
+        "Sending platforms: Instantly",
+        "Smartlead",
+        "Lemlist",
+        "Apollo",
+        "Outreach",
+        "Enrichment: Clay",
+        "Apollo",
+        "Clearbit",
+        "Output: CSV",
+        "Google Sheets",
+        "or direct API push"
+      ],
+      "variations": [
+        "Sender-voice cloned per individual (founder vs BDR vs AE)",
+        "Vertical-tuned ICP language (agency-to-agency, SaaS, local service)",
+        "Reply-triage handoff (auto-classifies replies and routes hot ones to sales)",
+        "LinkedIn DM variant (same engine, different format constraints)"
+      ],
+      "monthly_savings_low": null,
+      "monthly_savings_high": null,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
       "slug": "email-flow-strategy-generator",
       "name": "Email Flow Strategy Generator Agent",
       "department": "fulfillment",
@@ -712,6 +831,123 @@
       ],
       "monthly_savings_low": 1800,
       "monthly_savings_high": 4200,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "landing-page-copywriter",
+      "name": "Landing Page & VSL Copywriter Agent",
+      "department": "fulfillment",
+      "status": "Roadmap",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/fulfillment/landing-page-copywriter.md",
+      "featured_clients": [
+        "TBD"
+      ],
+      "what_it_does": "Generates long-form sales copy: landing pages, video sales letter (VSL) scripts, and opt-in pages. Takes offer details, avatar research, and brand voice samples, then outputs section-by-section copy structured for a page builder or video script editor.",
+      "when_needed": [
+        "Agency pays $1,500-5,000 per landing page or VSL to direct-response copywriters",
+        "Copy turnaround is 2-4 weeks per asset \u2014 blocks launch dates",
+        "New offers can't be tested fast because copy is the bottleneck",
+        "Voice consistency drifts across pages when multiple writers are used",
+        "Founder rewrites every draft because the freelancer \"didn't get it\""
+      ],
+      "inputs": [
+        "Offer details, pricing, guarantee, bonuses",
+        "Avatar research (pains, desires, objections, prior solutions tried)",
+        "Brand voice samples and prior winning pages",
+        "Format target (long-form landing page, short opt-in, VSL script, hybrid)",
+        "Optional: competitor pages and swipe file references"
+      ],
+      "outputs": [
+        "Full page or script structured by section (hook, problem, agitation, solution, proof, offer, CTA, FAQ, etc.)",
+        "Multiple headline / hook variants",
+        "Bullet stacks for offer presentation",
+        "Delivery to Google Docs, Notion, or direct to page builder (Funnels, Webflow, etc.)"
+      ],
+      "integrations": [
+        "LLM provider (OpenRouter / Anthropic)",
+        "Output: Google Docs",
+        "Notion",
+        "Webflow",
+        "ClickFunnels",
+        "Unbounce",
+        "Optional: Frame.io for VSL handoff to editor"
+      ],
+      "variations": [
+        "Format-specific (long-form sales letter vs short opt-in vs VSL script)",
+        "Direct-response heavy (Brunson / Halbert style) vs modern brand-tone",
+        "Vertical-tuned (info product, coaching, ecom, SaaS, local service)",
+        "Page-builder native output (block structure for Webflow / Funnels)"
+      ],
+      "monthly_savings_low": null,
+      "monthly_savings_high": null,
+      "time_saved_hours_per_week": null,
+      "github": {
+        "repo_url": null,
+        "repo_exists": false,
+        "latest_release_tag": null,
+        "latest_release_date": null,
+        "github_status": "not_started"
+      }
+    },
+    {
+      "slug": "social-caption-writer",
+      "name": "Social Caption Writer Agent",
+      "department": "fulfillment",
+      "status": "Roadmap",
+      "tier": 2,
+      "build_pack": "TBD",
+      "file": "directory/fulfillment/social-caption-writer.md",
+      "featured_clients": [
+        "TBD"
+      ],
+      "what_it_does": "Generates organic social captions for Instagram, LinkedIn, X / Threads, and TikTok in client brand voice. Takes a content topic or asset (photo, video, blog post) and returns hook/body/CTA-structured captions matched to each platform's format.",
+      "when_needed": [
+        "Agency pays $25-75 per caption to social media managers",
+        "Content calendar requires 30-100+ captions/month per client",
+        "Brand voice drifts when multiple writers contribute",
+        "Hooks feel generic and engagement suffers",
+        "Caption review is a daily fire for the account manager"
+      ],
+      "inputs": [
+        "Brand voice samples and top-performing past posts",
+        "Content topic, asset, or repurposed long-form source",
+        "Target platform (each has different length / hook conventions)",
+        "Content pillar / category for the post",
+        "Optional: trending hooks or sound references"
+      ],
+      "outputs": [
+        "Platform-formatted caption (hook + body + CTA)",
+        "Hashtag set sized per platform convention",
+        "Variant hooks (2-3) for testing",
+        "Delivery to Notion, Google Sheets, or direct scheduling tool"
+      ],
+      "integrations": [
+        "LLM provider (OpenRouter / Anthropic)",
+        "Scheduling tools: Later",
+        "Buffer",
+        "Hootsuite",
+        "Metricool",
+        "Output: Notion",
+        "Airtable",
+        "Google Sheets"
+      ],
+      "variations": [
+        "Platform-specific (LinkedIn long-form thought leadership vs Instagram short)",
+        "Repurpose mode (turns one long-form asset into platform-specific captions)",
+        "Personal-brand mode (founder voice) vs brand-account mode",
+        "Vertical-tuned (B2B service, DTC ecom, coach / creator, local service)"
+      ],
+      "monthly_savings_low": null,
+      "monthly_savings_high": null,
       "time_saved_hours_per_week": null,
       "github": {
         "repo_url": null,
@@ -910,20 +1146,20 @@
     "marketing": 4,
     "sales": 5,
     "onboarding": 2,
-    "fulfillment": 2,
+    "fulfillment": 6,
     "retention": 1,
     "internal-ops": 1
   },
   "by_status": {
     "Built": 0,
     "In Build": 6,
-    "Roadmap": 9
+    "Roadmap": 13
   },
   "github_owner": "itsystems-sys",
   "by_github_status": {
     "in_build": 6,
-    "not_started": 9
+    "not_started": 13
   },
   "orphan_repos": [],
-  "refreshed_at": "2026-05-16T01:01:04.885464+00:00"
+  "refreshed_at": "2026-05-16T15:11:16.796210+00:00"
 }

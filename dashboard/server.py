@@ -1,8 +1,9 @@
 """FastAPI server for the DobotAI Directory dashboard.
 
-Serves the static dashboard at /, exposes /api/data with the latest catalog
-state, and runs a background scheduler that refreshes the GitHub-synced index
-every hour.
+Serves the static dashboard at /directory/, exposes /directory/api/data with
+the latest catalog state, and runs a background scheduler that refreshes the
+GitHub-synced index every hour. The root path is reserved for future sibling
+tools on itsystems.dobotai.com (audit, clients, etc.).
 
 Run locally (from the directory_agent/ folder):
     uvicorn dashboard.server:app --reload --port 8000
@@ -13,14 +14,17 @@ Run in production (Railway uses Procfile):
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
+import os
 import sys
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
 from apscheduler.schedulers.background import BackgroundScheduler
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -70,17 +74,21 @@ async def lifespan(app: FastAPI):
         scheduler.shutdown(wait=False)
 
 
-app = FastAPI(title="DobotAI Directory Dashboard", lifespan=lifespan)
+app = FastAPI(title="DobotAI itsystems", lifespan=lifespan)
+
+# Mounted under /directory so sibling tools (audit, clients, etc.) can live at
+# their own paths on itsystems.dobotai.com.
+directory = APIRouter(prefix="/directory")
 
 
-@app.get("/api/data")
+@directory.get("/api/data")
 def get_data() -> JSONResponse:
     if not INDEX_FILE.exists():
         return JSONResponse({"error": "index not yet generated"}, status_code=503)
     return JSONResponse(json.loads(INDEX_FILE.read_text(encoding="utf-8")))
 
 
-@app.get("/api/refresh")
+@directory.get("/api/refresh")
 def trigger_refresh() -> JSONResponse:
     index = refresh_index()
     return JSONResponse({
@@ -90,9 +98,34 @@ def trigger_refresh() -> JSONResponse:
     })
 
 
-@app.get("/api/healthz")
+@directory.post("/api/refresh")
+async def webhook_refresh(request: Request) -> JSONResponse:
+    secret = os.environ.get("GITHUB_WEBHOOK_SECRET")
+    if not secret:
+        return JSONResponse(
+            {"error": "webhook not configured: set GITHUB_WEBHOOK_SECRET"},
+            status_code=503,
+        )
+    body = await request.body()
+    sig_header = request.headers.get("X-Hub-Signature-256", "")
+    expected = "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, sig_header):
+        return JSONResponse({"error": "invalid signature"}, status_code=401)
+    event = request.headers.get("X-GitHub-Event", "")
+    if event != "push":
+        return JSONResponse({"ignored": event or "unknown"})
+    index = refresh_index()
+    return JSONResponse({
+        "status": "ok",
+        "refreshed_at": index["refreshed_at"],
+        "github_sync_error": index.get("github_sync_error"),
+    })
+
+
+@directory.get("/api/healthz")
 def healthz() -> JSONResponse:
     return JSONResponse({"ok": True})
 
 
-app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="dashboard")
+app.include_router(directory)
+app.mount("/directory", StaticFiles(directory=str(STATIC_DIR), html=True), name="dashboard")
